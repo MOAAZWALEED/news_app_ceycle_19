@@ -50,6 +50,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/money.png
   AssetGenImage get money => const AssetGenImage('assets/images/money.png');
 
+  /// File path: assets/images/news_logo.png
+  AssetGenImage get newsLogo =>
+      const AssetGenImage('assets/images/news_logo.png');
+
   /// File path: assets/images/science.png
   AssetGenImage get science => const AssetGenImage('assets/images/science.png');
 
@@ -66,6 +70,7 @@ class $AssetsImagesGen {
     earth,
     helth,
     money,
+    newsLogo,
     science,
     sport,
     technology,
