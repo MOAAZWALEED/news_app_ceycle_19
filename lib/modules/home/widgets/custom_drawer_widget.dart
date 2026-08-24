@@ -1,11 +1,14 @@
 
+
 import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:news_app_19/core/gen/assets.gen.dart';
 import 'package:news_app_19/core/theme/app_colors.dart';
 
 class CustomDrawerWidget  extends StatelessWidget{
-  const CustomDrawerWidget({super.key});
+  final void Function()? onHomeTap;
+
+  const CustomDrawerWidget({super.key, this.onHomeTap});
 
   @override
   Widget build(BuildContext context) {
@@ -25,60 +28,65 @@ class CustomDrawerWidget  extends StatelessWidget{
         ),
       ),
            const SizedBox(height: 10,),
-           Padding(
-             padding: const EdgeInsets.symmetric(horizontal: 16.0),
-             child: Column(
-               children: [
-                 Row(
-                   children: [
-                     Assets.icons.home1.svg(),
-                     const SizedBox(width: 10,),
-                      Text('Go to home',style:
-                      theme.textTheme.titleLarge?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
+           Expanded(
+             child: Padding(
+               padding: const EdgeInsets.symmetric(horizontal: 12.0),
+               child: Column(
+                 children: [
+                   GestureDetector(
+                     onTap: onHomeTap,
+                     child: Row(
+                       children: [
+                         Assets.icons.home1.svg(),
+                         const SizedBox(width: 10,),
+                          Text('Go to home',style:
+                          theme.textTheme.titleLarge?.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                         ),
+                       ],
                      ),
-                   ],
-                 ),
-                 const SizedBox(height: 10,),
-                 Divider(color: Colors.white,height: 30,),
-                 Row(
-                   children: [
-                     Assets.icons.globeAlt.svg(),
-                     const SizedBox(width: 10,),
-                     Text('Language',style:
-                     theme.textTheme.titleLarge?.copyWith(
-                       color: Colors.white,
-                       fontWeight: FontWeight.w700,
-                     ),
-                     ),
-                   ],
-                 ),
-                 SizedBox(height: 10,),
-                 CustomDropdown<String>(
-                   hintText: 'Select job role',
-                   items: ["Arabic" , "English"],
-                   animation: const CustomDropdownAnimation(
-                     type: DropdownAnimationType.scaleFade,
-                     duration: Duration(milliseconds: 350),
-                     curve: Curves.easeOutCubic,
-                     staggerItems: true,
                    ),
-                   decoration: CustomDropdownDecoration(
-                     closedFillColor: Colors.transparent,
-                     closedBorder: Border.all(
-                       color: Colors.white,
-                     ),
-                     closedSuffixIcon: Icon(Icons.keyboard_arrow_down, size:25 , color: Colors.white,),
-                     headerStyle: theme.textTheme.titleLarge?.copyWith(
-                       color: Colors.white,
-                       fontWeight: FontWeight.w500,
-                     )
+                   const SizedBox(height: 10,),
+                   Divider(color: Colors.white,height: 30,),
+                   Row(
+                     children: [
+                       Assets.icons.globeAlt.svg(),
+                       const SizedBox(width: 10,),
+                       Text('Language',style:
+                       theme.textTheme.titleLarge?.copyWith(
+                         color: Colors.white,
+                         fontWeight: FontWeight.w700,
+                       ),
+                       ),
+                     ],
                    ),
-                   onChanged: (value) {},
-                 )
-               ],
+                   SizedBox(height: 10,),
+                   CustomDropdown<String>(
+                     hintText: 'Select job role',
+                     items: ["Arabic" , "English"],
+                     animation: const CustomDropdownAnimation(
+                       type: DropdownAnimationType.scaleFade,
+                       duration: Duration(milliseconds: 350),
+                       curve: Curves.easeOutCubic,
+                       staggerItems: true,
+                     ),
+                     decoration: CustomDropdownDecoration(
+                       closedFillColor: Colors.transparent,
+                       closedBorder: Border.all(
+                         color: Colors.white,
+                       ),
+                       closedSuffixIcon: Icon(Icons.keyboard_arrow_down, size:25 , color: Colors.white,),
+                       headerStyle: theme.textTheme.titleLarge?.copyWith(
+                         color: Colors.white,
+                         fontWeight: FontWeight.w500,
+                       )
+                     ),
+                     onChanged: (value) {},
+                   )
+                 ],
+               ),
              ),
            ),
               ],
