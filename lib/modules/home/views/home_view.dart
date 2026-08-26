@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:news_app_19/core/gen/assets.gen.dart';
 import 'package:news_app_19/main.dart';
 import 'package:news_app_19/models/category_model.dart';
-import 'package:news_app_19/modules/home/view_model/home_view_model.dart';
 import 'package:news_app_19/modules/home/widgets/custom_drawer_widget.dart';
-import 'package:provider/provider.dart';
-
 import '../widgets/category_card_item.dart';
 import '../widgets/selected_category_view.dart';
 
@@ -59,17 +56,14 @@ class _HomeViewState extends State<HomeView> {
 
   ];
 
-
+  CategoryModel? _selectedCategory;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final vm = Provider.of<HomeViewModel>(context);
-
-
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,title: Text(
-       vm.selectedCategory == null ? 'News App' :vm.selectedCategory!.name,
+      appBar: AppBar(centerTitle: true,title:
+       Text(
+         _selectedCategory == null ? 'News App' :_selectedCategory!.name,
        ),
         actions: [
         Padding(
@@ -80,11 +74,13 @@ class _HomeViewState extends State<HomeView> {
       ),
       drawer: CustomDrawerWidget(
         onHomeTap: () {
-          vm.setSelectedCategory(null);
+          setState(() {
+            _selectedCategory = null;
             navigatorKey.currentState!.pop();
+          });
         },
       ),
-      body: vm.selectedCategory == null
+      body: _selectedCategory == null
           ? Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: Column(
@@ -93,18 +89,16 @@ class _HomeViewState extends State<HomeView> {
           children: [
             Text(
                 'Good Morning\nHere is Some News For You',
-              style: theme.textTheme.headlineSmall?.copyWith(
-                height: 1.2,
-              ),
+              style: theme.textTheme.headlineSmall?.copyWith(height: 1.2,),
             ),
             Expanded(
               child: ListView.separated(
                 itemBuilder: (context,  index) {
                   return GestureDetector(
                     onTap: (){
-
-                      vm.setSelectedCategory(_categories[index]);
-
+                      setState(() {
+                        _selectedCategory = _categories[index];
+                      });
                     },
                       child: CategoryCardItem(index : index,categoryModel: _categories[index],));
                 },
@@ -117,7 +111,7 @@ class _HomeViewState extends State<HomeView> {
           ],
         ),
       )
-          : SelectedCategoryView(selectedCategory: vm.selectedCategory!),
+          : SelectedCategoryView(selectedCategory: _selectedCategory!,),
     );
   }
 }
