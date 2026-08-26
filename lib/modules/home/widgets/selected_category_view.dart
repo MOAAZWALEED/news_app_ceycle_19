@@ -4,6 +4,7 @@ import 'package:news_app_19/core/network/network_requests_service.dart';
 import 'package:news_app_19/models/category_model.dart';
 import 'package:news_app_19/modules/home/articles_cubit/cubit.dart';
 import 'package:news_app_19/modules/home/articles_cubit/states.dart';
+import 'package:news_app_19/modules/home/repositories/remot_repositoires_imp.dart';
 import 'package:news_app_19/modules/home/sources_cubit/cubit.dart';
 import 'package:news_app_19/modules/home/sources_cubit/states.dart';
 import 'package:news_app_19/modules/home/widgets/article_card_item.dart';
@@ -30,14 +31,19 @@ class _SelectedCategoryViewState extends State<SelectedCategoryView> {
 
   @override
   Widget build(BuildContext context) {
+
+    final repositoriesImp = RemotRepositoiresImp();
+    //final repositoriesImp = LocalRepositoriesImp();
+
     return MultiBlocProvider(
       providers: [
         BlocProvider<SourcesCubit>(
             create: (context) =>
-            SourcesCubit()..getSources(widget.selectedCategory.id),
+            SourcesCubit(repositoriesImp)
+              ..getSources(widget.selectedCategory.id),
         ),
         BlocProvider<ArticlesCubit>(
-          create: (context) => ArticlesCubit(),
+          create: (context) => ArticlesCubit(repositoriesImp),
         ),
       ],
       child: Column(
