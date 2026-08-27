@@ -3,6 +3,7 @@
 import 'package:animated_custom_dropdown/custom_dropdown.dart';
 import 'package:flutter/material.dart';
 import 'package:news_app_19/core/gen/assets.gen.dart';
+import 'package:news_app_19/core/l10n/app_localizations.dart';
 import 'package:news_app_19/core/theme/app_colors.dart';
 
 class CustomDrawerWidget  extends StatelessWidget{
@@ -13,6 +14,7 @@ class CustomDrawerWidget  extends StatelessWidget{
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final local = AppLocalizations.of(context)!;
     return Container(
       width: MediaQuery.of(context).size.width * 0.7,
       color: AppColors.primary,
@@ -23,7 +25,7 @@ class CustomDrawerWidget  extends StatelessWidget{
         width: double.infinity,
         height: 200,
         color: Colors.white,
-        child: Text('News App',
+        child: Text( local.news_app,
           style: theme.textTheme.headlineSmall,
         ),
       ),
@@ -39,7 +41,7 @@ class CustomDrawerWidget  extends StatelessWidget{
                        children: [
                          Assets.icons.home1.svg(),
                          const SizedBox(width: 10,),
-                          Text('Go to home',style:
+                          Text(local.go_to_home,style:
                           theme.textTheme.titleLarge?.copyWith(
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
@@ -54,7 +56,7 @@ class CustomDrawerWidget  extends StatelessWidget{
                      children: [
                        Assets.icons.globeAlt.svg(),
                        const SizedBox(width: 10,),
-                       Text('Language',style:
+                       Text(local.language,style:
                        theme.textTheme.titleLarge?.copyWith(
                          color: Colors.white,
                          fontWeight: FontWeight.w700,

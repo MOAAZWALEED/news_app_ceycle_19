@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:news_app_19/core/gen/assets.gen.dart';
+import 'package:news_app_19/core/l10n/app_localizations.dart';
 import 'package:news_app_19/main.dart';
 import 'package:news_app_19/models/category_model.dart';
 import 'package:news_app_19/modules/home/widgets/custom_drawer_widget.dart';
@@ -59,11 +60,12 @@ class _HomeViewState extends State<HomeView> {
   CategoryModel? _selectedCategory;
   @override
   Widget build(BuildContext context) {
+    final local = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(centerTitle: true,title:
        Text(
-         _selectedCategory == null ? 'News App' :_selectedCategory!.name,
+         _selectedCategory == null ? local.news_app :_selectedCategory!.name,
        ),
         actions: [
         Padding(
